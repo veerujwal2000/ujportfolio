@@ -1,0 +1,259 @@
+/* =====================================================================
+   One-page A4 biodata (light, print-friendly) - used by tools/biodata-pdf.html
+   ===================================================================== */
+
+@font-face {
+  font-family: "Glacial Indifference";
+  src: url("../fonts/GlacialIndifference-Regular.woff2") format("woff2"),
+       url("../fonts/GlacialIndifference-Regular.woff") format("woff");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Glacial Indifference";
+  src: url("../fonts/GlacialIndifference-Bold.woff2") format("woff2"),
+       url("../fonts/GlacialIndifference-Bold.woff") format("woff");
+  font-weight: 700;
+}
+
+:root {
+  --ink: #1d1530;
+  --muted: #5d5470;
+  --faint: #8a829a;
+  --line: #e7e2ef;
+  --tint: #f7f4fb;
+  --gold: #c99a06;
+  --violet: #5b2bd6;
+  --gradient: linear-gradient(90deg, #ee7a22, #f0404a 40%, #8a4fd8 75%, #4a5cc4);
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #fff;
+}
+
+body {
+  font-family: "Glacial Indifference", "Segoe UI", sans-serif;
+  color: var(--ink);
+  font-size: 10pt;
+  line-height: 1.32;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h2, p, dl, dd, ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 210mm;
+  height: 297mm;
+  padding: 0 13mm 9mm;
+  overflow: hidden;
+}
+
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3.2mm;
+  background: var(--gradient);
+}
+
+/* ------------------------------ Header ------------------------------ */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8mm;
+  padding: 8mm 0 4.5mm;
+  border-bottom: 0.4mm solid var(--gold);
+}
+
+.head__brand {
+  display: flex;
+  align-items: center;
+  gap: 4.5mm;
+}
+
+.head__logo {
+  display: block;
+  height: 20mm;
+  width: auto;
+}
+
+.head__name {
+  font-size: 24pt;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.head__intro {
+  text-align: right;
+}
+
+.head__greeting {
+  color: var(--gold);
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.head__title {
+  margin-top: 1.5mm;
+  color: var(--violet);
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.head__role {
+  margin-top: 1.5mm;
+  font-size: 11pt;
+  font-weight: 700;
+}
+
+.head__place {
+  color: var(--muted);
+}
+
+/* ------------------------------ Layout ------------------------------ */
+.body {
+  display: grid;
+  grid-template-columns: 60mm 1fr;
+  gap: 8mm;
+  flex: 1;
+  padding-top: 5.5mm;
+}
+
+.photo {
+  padding: 1.2mm;
+  border-radius: 30mm 30mm 3mm 3mm;
+  background: linear-gradient(160deg, var(--gold), #f3dfa0 45%, #8a4fd8);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 29mm 29mm 2.2mm 2.2mm;
+}
+
+.side .block {
+  margin-top: 4.5mm;
+}
+
+.block + .block {
+  margin-top: 4mm;
+}
+
+.block h2 {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin-bottom: 1.8mm;
+  color: var(--violet);
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.block h2::after {
+  content: "";
+  flex: 1;
+  height: 0.3mm;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.about {
+  color: var(--muted);
+}
+
+.contact p + p {
+  margin-top: 1mm;
+}
+
+/* Label / value rows */
+.rows > div {
+  display: grid;
+  grid-template-columns: 24mm 1fr;
+  gap: 2mm;
+  padding: 0.9mm 0;
+  border-bottom: 0.25mm dashed var(--line);
+}
+
+.rows--two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 6mm;
+}
+
+.rows--side > div {
+  grid-template-columns: 19mm 1fr;
+}
+
+.rows dt {
+  color: var(--faint);
+}
+
+.rows dd {
+  font-weight: 700;
+}
+
+.list li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.8mm 0 0.8mm 3mm;
+  border-left: 0.5mm solid var(--line);
+}
+
+.list li + li {
+  margin-top: 0.8mm;
+}
+
+.list span {
+  color: var(--muted);
+  font-size: 9.6pt;
+}
+
+.note {
+  margin-top: 1.6mm;
+  color: var(--muted);
+  font-size: 9.6pt;
+}
+
+/* ------------------------------ Footer ------------------------------ */
+.foot {
+  margin-top: auto;
+}
+
+.foot__bar {
+  display: block;
+  height: 0.8mm;
+  margin-top: 4mm;
+  border-radius: 1mm;
+  background: var(--gradient);
+}

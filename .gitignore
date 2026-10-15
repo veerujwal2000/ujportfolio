@@ -1,0 +1,16 @@
+# ---- Private: never upload these ----
+ujwal_details.txt
+photo_rename_log.txt
+photos_original/
+
+# Design source files (not used by the website)
+canvas.png
+logo_for_website.png
+assets/jpmchaselogo.png
+
+# System / tool clutter
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store
