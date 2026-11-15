@@ -2,13 +2,13 @@
    Add, remove or rename photos in the photos/ folder and run the script again. */
 window.PHOTOS = {
   "main": {
-    "src": "photos/main.png",
+    "src": "photos/main1.jpg",
     "w": 1086,
     "h": 1440
   },
   "album": [
     {
-      "src": "photos/01.jpg",
+      "src": "photos/01.png",
       "w": 1142,
       "h": 1726
     },
